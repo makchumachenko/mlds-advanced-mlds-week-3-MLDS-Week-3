@@ -1,15 +1,14 @@
 """Task 3: Bag of Words (BoW) Implementation."""
-from typing import List
 import pandas as pd
 from sklearn.feature_extraction.text import CountVectorizer
 
 
-def bag_of_words(texts: List[str]) -> pd.DataFrame:
+def bag_of_words(texts: list[str]) -> pd.DataFrame:
     """
     Convert a list of text strings into a Bag of Words representation.
 
     Args:
-        texts (List[str]): A list of text strings.
+        texts (list[str]): A list of text strings.
 
     Returns:
         pd.DataFrame: A DataFrame representing the Bag of Words model,
@@ -26,8 +25,20 @@ def bag_of_words(texts: List[str]) -> pd.DataFrame:
         0    0  1   0     1    1
         1    1  0   1     0    1
     """
-    pass
-    return df
+    if not isinstance(texts, list):
+        raise TypeError("Input texts must be a list")
+    if len(texts) == 0:
+        raise ValueError("Input texts cannot be empty")
+    if any(text for text in texts if not isinstance(text, str)):
+        raise ValueError("All texts must be strings")
+    
+    texts = [text.lower() for text in texts]
+    words = list(set(sum([text.split() for text in texts], [])))
+    counts = {
+        word: [text.count(word) for text in texts]
+        for word in words
+    }
+    return pd.DataFrame(counts)
 
 
 if __name__ == "__main__":
