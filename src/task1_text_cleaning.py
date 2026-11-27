@@ -1,10 +1,14 @@
 """Task 1: Text Cleaning and Tokenization."""
 import re
-from typing import List
+import string
+import nltk
 from nltk.tokenize import word_tokenize
 
 
-def clean_and_tokenize(text: str) -> List[str]:
+nltk.download('punkt')
+
+
+def clean_and_tokenize(text: str) -> list[str]:
     """
     Clean text by removing punctuation, converting to lowercase, and tokenizing.
 
@@ -22,8 +26,14 @@ def clean_and_tokenize(text: str) -> List[str]:
         >>> clean_and_tokenize("Hello, World!")
         ['hello', 'world']
     """
-    pass
-    return tokens
+    if not isinstance(text, str):
+        raise TypeError('Input text must be a string')
+    if text is None or text.strip() == '':
+        raise ValueError('Input text cannot be empty')
+    
+    text = text.lower()
+    text = text.translate(str.maketrans('', '', string.punctuation))
+    return word_tokenize(text)
 
 
 if __name__ == "__main__":
