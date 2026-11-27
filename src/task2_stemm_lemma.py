@@ -1,17 +1,21 @@
 """Task 2: Stemming and Lemmatization."""
-from typing import Dict, List
+import nltk
 from nltk.stem import PorterStemmer, WordNetLemmatizer
 
 
-def stem_and_lemmatize(tokens: List[str]) -> Dict[str, List[str]]:
+nltk.download('punkt')
+nltk.download('wordnet')
+
+
+def stem_and_lemmatize(tokens: list[str]) -> dict[str, list[str]]:
     """
     Apply stemming and lemmatization to input tokens.
 
     Args:
-        tokens (List[str]): A list of tokens (words).
+        tokens (list[str]): A list of tokens (words).
 
     Returns:
-        Dict[str, List[str]]: A dictionary with 'original', 'stemmed', and 
+        dict[str, list[str]]: A dictionary with 'original', 'stemmed', and 
                              'lemmatized' token lists.
 
     Raises:
@@ -23,21 +27,24 @@ def stem_and_lemmatize(tokens: List[str]) -> Dict[str, List[str]]:
         {'original': ['running', 'cats'], 'stemmed': ['run', 'cat'], 
          'lemmatized': ['running', 'cat']}
     """
-    pass
+    if not isinstance(tokens, list):
+        raise TypeError("Input tokens must be a list")
+    if len(tokens) == 0:
+        raise ValueError("Input tokens cannot be empty")
+    if any(x for x in tokens if not isinstance(x, str)):
+        raise ValueError("All tokens must be strings")
+
+    stemmer = PorterStemmer()
+    lemmatizer = WordNetLemmatizer()
 
     return {
         "original": tokens,
-        "stemmed": stemmed,
-        "lemmatized": lemmatized
+        "stemmed": [stemmer.stem(word) for word in tokens],
+        "lemmatized": [lemmatizer.lemmatize(word) for word in tokens]
     }
 
 
 if __name__ == "__main__":
-    # Download required NLTK resources (only when running as main)
-    import nltk
-    nltk.download('punkt', quiet=True)
-    nltk.download('wordnet', quiet=True)
-    
     example_tokens = ['goes', 'worlds', 'done', 'being', 'undefined']
     result = stem_and_lemmatize(example_tokens)
     print(f"Original: {result['original']}")
