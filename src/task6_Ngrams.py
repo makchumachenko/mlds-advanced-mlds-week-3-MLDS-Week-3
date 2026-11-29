@@ -1,11 +1,15 @@
 """Task 6: N-gram Generation and Frequency Counting."""
-from typing import List, Tuple, Dict
 from collections import Counter
 from nltk import ngrams
 from nltk.tokenize import word_tokenize
+import nltk
+import string
 
 
-def generate_ngrams(text: str, n: int) -> List[Tuple[str, ...]]:
+nltk.download('punkt', quiet=True)
+
+
+def generate_ngrams(text: str, n: int) -> list[tuple[str, ...]]:
     """
     Generate N-grams from the input text.
 
@@ -14,7 +18,7 @@ def generate_ngrams(text: str, n: int) -> List[Tuple[str, ...]]:
         n (int): The size of the N-grams (e.g., n=2 for bigrams, n=3 for trigrams).
 
     Returns:
-        List[Tuple[str, ...]]: A list of N-grams as tuples.
+        list[tuple[str, ...]]: A list of N-grams as tuples.
 
     Raises:
         TypeError: If text is not a string or n is not an integer.
@@ -24,19 +28,30 @@ def generate_ngrams(text: str, n: int) -> List[Tuple[str, ...]]:
         >>> generate_ngrams("I love NLP", 2)
         [('I', 'love'), ('love', 'NLP')]
     """
-    pass
-    return n_grams
+    if not isinstance(text, str):
+        raise TypeError("Text must be a string")
+    if not isinstance(n, int):
+        raise TypeError("N must be an integer")
+
+    text = text.strip()
+    
+    if text == '':
+        raise ValueError("Text cannot be empty")
+    if n < 1:
+        raise ValueError("N must be at least 1")
+
+    return list(ngrams(text.split(), n))
 
 
-def count_ngrams(ngrams_list: List[Tuple[str, ...]]) -> Dict[Tuple[str, ...], int]:
+def count_ngrams(ngrams_list: list[tuple[str, ...]]) -> dict[tuple[str, ...], int]:
     """
     Count the frequency of each N-gram in the list.
 
     Args:
-        ngrams_list (List[Tuple[str, ...]]): A list of N-grams.
+        ngrams_list (list[tuple[str, ...]]): A list of N-grams.
 
     Returns:
-        Dict[Tuple[str, ...], int]: A dictionary where keys are N-grams and 
+        dict[tuple[str, ...], int]: A dictionary where keys are N-grams and 
                                      values are their frequencies.
 
     Raises:
@@ -48,14 +63,16 @@ def count_ngrams(ngrams_list: List[Tuple[str, ...]]) -> Dict[Tuple[str, ...], in
         >>> count_ngrams(ngrams_list)
         {('I', 'love'): 2, ('love', 'NLP'): 1}
     """
-    pass
+    if not isinstance(ngrams_list, list):
+        raise TypeError("N-grams list must be a list")
+    if len(ngrams_list) == 0:
+        raise ValueError("N-grams list cannot be empty")
+    
+    ngram_counts = Counter(ngrams_list)
     return dict(ngram_counts)
 
 
 if __name__ == "__main__":
-    # Download required NLTK resources (only when running as main)
-    import nltk
-    nltk.download('punkt', quiet=True)
 
     text = "I love NLP and learning NLP techniques"
 
