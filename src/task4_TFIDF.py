@@ -1,15 +1,16 @@
 """Task 4: TF-IDF Calculation."""
-from typing import List
 import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
+import functools
+import operator
 
 
-def calculate_tfidf(texts: List[str]) -> pd.DataFrame:
+def calculate_tfidf(texts: list[str]) -> pd.DataFrame:
     """
     Convert a list of text strings into a TF-IDF representation.
 
     Args:
-        texts (List[str]): A list of text strings.
+        texts (list[str]): A list of text strings.
 
     Returns:
         pd.DataFrame: A DataFrame representing the TF-IDF model,
@@ -26,8 +27,17 @@ def calculate_tfidf(texts: List[str]) -> pd.DataFrame:
         0  0.000000  0.579739  0.000000  0.579739  0.447214
         1  0.652491  0.000000  0.652491  0.000000  0.385372
     """
-    pass
-    return df
+    if not isinstance(texts, list):
+        raise TypeError("Input texts must be a list")
+    if len(texts) == 0:
+        raise ValueError("Input texts cannot be empty")
+    if any(text for text in texts if not isinstance(text, str)):
+        raise ValueError("All texts must be strings")
+    
+    texts = [text.lower() for text in texts]
+    vectorizer = TfidfVectorizer()
+    X = vectorizer.fit_transform(texts)
+    return pd.DataFrame(X.toarray(), columns=vectorizer.get_feature_names_out())
 
 
 if __name__ == "__main__":

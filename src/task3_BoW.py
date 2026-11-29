@@ -1,6 +1,8 @@
 """Task 3: Bag of Words (BoW) Implementation."""
 import pandas as pd
 from sklearn.feature_extraction.text import CountVectorizer
+import functools
+import operator
 
 
 def bag_of_words(texts: list[str]) -> pd.DataFrame:
@@ -33,7 +35,7 @@ def bag_of_words(texts: list[str]) -> pd.DataFrame:
         raise ValueError("All texts must be strings")
     
     texts = [text.lower() for text in texts]
-    words = list(set(sum([text.split() for text in texts], [])))
+    words = sorted(set(functools.reduce(operator.iadd, [text.split() for text in texts], [])))
     counts = {
         word: [text.count(word) for text in texts]
         for word in words
