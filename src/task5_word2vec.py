@@ -1,10 +1,13 @@
 """Task 5: Word2Vec Model Training."""
-from typing import List, Tuple
 from gensim.models import Word2Vec
+import nltk
+
+
+nltk.download('punkt', quiet=True)
 
 
 def train_word2vec(
-    sentences: List[List[str]], 
+    sentences: list[list[str]], 
     vector_size: int = 100, 
     window: int = 5, 
     min_count: int = 1, 
@@ -14,7 +17,7 @@ def train_word2vec(
     Train a Word2Vec model on a list of tokenized sentences.
 
     Args:
-        sentences (List[List[str]]): A list of tokenized sentences.
+        sentences (list[list[str]]): A list of tokenized sentences.
         vector_size (int): Dimensionality of the word vectors. Default is 100.
         window (int): Maximum distance between current and predicted word. Default is 5.
         min_count (int): Ignores words with frequency lower than this. Default is 1.
@@ -33,11 +36,18 @@ def train_word2vec(
         >>> 'nlp' in model.wv
         True
     """
-    pass
-    return model
+    if not isinstance(sentences, list):
+        raise TypeError("Sentences must be a list")
+    if len(sentences) == 0:
+        raise ValueError("Sentences cannot be empty")
+    if any(word for sentence in sentences for word in sentence if not isinstance(word, str)):
+        raise ValueError("All texts must be strings")
+    
+    return Word2Vec(sentences=sentences, vector_size=vector_size,
+                    window=window, min_count=min_count, workers=workers)
 
 
-def find_similar_words(model: Word2Vec, word: str, topn: int = 10) -> List[Tuple[str, float]]:
+def find_similar_words(model: Word2Vec, word: str, topn: int = 10) -> list[tuple[str, float]]:
     """
     Find the most similar words to a given word using a trained Word2Vec model.
 
@@ -47,7 +57,7 @@ def find_similar_words(model: Word2Vec, word: str, topn: int = 10) -> List[Tuple
         topn (int): Number of top similar words to return. Default is 10.
 
     Returns:
-        List[Tuple[str, float]]: A list of tuples with similar words and their 
+        list[Tuple[str, float]]: A list of tuples with similar words and their 
                                  similarity scores.
 
     Raises:
@@ -61,15 +71,17 @@ def find_similar_words(model: Word2Vec, word: str, topn: int = 10) -> List[Tuple
         >>> len(similar) <= 2
         True
     """
-    pass
+    if not isinstance(model, Word2Vec):
+        raise TypeError("Not a valid model")
+    if not isinstance(word, str):
+        raise TypeError("Word is not a string")
+    if word not in model.wv:
+        raise KeyError("Word is not in vocabulary")
 
     return model.wv.most_similar(word, topn=topn)
 
 
 if __name__ == "__main__":
-    # Download required NLTK resources (only when running as main)
-    import nltk
-    nltk.download('punkt', quiet=True)
 
     # Define example sentences
     example_sentences = [
